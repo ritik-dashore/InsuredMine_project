@@ -1,0 +1,163 @@
+
+  <div class="header d-flex justify-content-between align-items-center px-4">
+    <div>STAR WARS</div>
+    <div style="font-size: 1rem; font-weight: normal;">THE SWAPI PROJECT</div>
+  </div>
+
+  <div class="container-fluid mt-4" *ngIf="!selectUsersMode">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="filters">
+          <div class="filter-title mb-3">FILTERS</div>
+
+          <div class="mb-3">
+            <label class="form-label">Movie Name</label>
+            <select class="form-select" [(ngModel)]="selectedFilm" (ngModelChange)="applyFilters()">
+              <option value="">All</option>
+              <option *ngFor="let item of films_data" [value]="item">
+                {{ item }}
+              </option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Species</label>
+            <select class="form-select" [(ngModel)]="selectedSpecies" (ngModelChange)="applyFilters()">
+              <option value="">All</option>
+              <option *ngFor="let item of species_data" [value]="item">
+                {{ item }}
+              </option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Vehicle</label>
+            <select class="form-select" [(ngModel)]="selectedVehicle" (ngModelChange)="applyFilters()">
+              <option value="">All</option>
+              <option *ngFor="let item of vehicles_data" [value]="item">
+                {{ item }}
+              </option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Star Ships</label>
+            <select class="form-select" [(ngModel)]="selectedStarship" (ngModelChange)="applyFilters()">
+              <option value="">All</option>
+              <option *ngFor="let item of starships_data" [value]="item">
+                {{ item }}
+              </option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Birth Year</label>
+            <select class="form-select" [(ngModel)]="selectedbirth_year" (ngModelChange)="applyFilters()">
+              <option value="">All</option>
+              <option *ngFor="let item of birth_year_data" [value]="item">
+                {{ item }}
+              </option>
+            </select>
+          </div>
+          <button class="btn btn-success w-100" (click)="applyFilters()">SEARCH</button>
+        </div>
+      </div>
+
+      <div class="col-md-9">
+        <div class="search-results">
+          <div class="mb-3">
+            <div class="filter-title">SEARCH RESULTS</div>
+            <div class="sub-header">(By default this table will have all data)</div>
+          </div>
+          <table class="table table-bordered table-hover text-center">
+            <thead class="table-light">
+              <tr>
+                <th>Sl No.</th>
+                <th>Character Name</th>
+                <th>Birth Year</th>
+              </tr>
+            </thead>
+            <ng-container *ngIf="!filteredCharacters.length">
+
+              <div class="my-1 spinner-border" role="status" *ngIf="!filter">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <p class="my-1" *ngIf="!filteredCharacters.length && filter">No Data Found</p>
+            </ng-container>
+            <tbody *ngFor="let item of filteredCharacters | paginate: { itemsPerPage: 10, currentPage: p }; let i = index">
+              <tr (click)="userSelect(item)">
+                <td>{{ (p - 1) * 5 + (i + 1) }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.birth_year }}</td>
+              </tr>
+            </tbody>
+          </table>
+
+        <div class="d-flex justify-content-end pagination">
+          <pagination-controls (pageChange)="p = $event" [maxSize]="5" [responsive]="true"></pagination-controls>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="container-fluid mt-4" *ngIf="selectUsersMode">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card p-3 text-center shadow-sm">
+        <img src="assets/image/war_img.png" class="img-fluid mb-3 rounded-circle" style="width: 100px;" alt="Character">
+        <div class="text-start">
+          <p><strong>Name:</strong> {{selectUsers.name}}</p>
+          <p><strong>Born:</strong>{{selectUsers.birth_year}}</p>
+          <p><strong>Gender:</strong>{{selectUsers.gender}}</p>
+          <p><strong>Height:</strong>{{selectUsers.height}}</p>
+          <p><strong>Weight:</strong>{{selectUsers.name}}</p>
+          <p><strong>Created at:</strong>{{selectUsers.created}}</p>
+          <p><strong>Edited at:</strong>{{selectUsers.edited}}</p>
+          <p><strong>Hair color:</strong>{{selectUsers.hair_color}}</p>
+          <p><strong>Eye color:</strong>{{selectUsers.eye_color}}</p>
+          <p><strong>Skin color:</strong>{{selectUsers.species_data[0]}}</p>
+          <p><strong>Species:</strong>{{selectUsers.name}}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-9">
+      <div class="details-section">
+        <div class="mb-4">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="text-success fw-bold">FILMS</h5>
+            <button class="btn btn-success mb-2" (click)="back()">Back</button>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6" *ngFor="let film of selectUsers.films_data">
+              <div class="card p-3 bg-light">
+                <p class="m-0">{{ film }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4">
+          <h5 class="text-success fw-bold">VEHICLES</h5>
+          <div class="row g-3">
+            <div class="col-md-6" *ngFor="let vehicle of selectUsers.vehicles_data">
+              <div class="card p-3 bg-light">
+                <p class="m-0">{{ vehicle }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4">
+          <h5 class="text-success fw-bold">STARSHIPS</h5>
+          <div class="row g-3">
+            <div class="col-md-6" *ngFor="let ship of selectUsers.starships_data">
+              <div class="card p-3 bg-light">
+                <p class="m-0">{{ ship }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
